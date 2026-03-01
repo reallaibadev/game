@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Snake & Ladder</title>
+  <style>
+    body {
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      background:#f4f4f4;
+      font-family:Arial;
+    }
+
+    .board {
+      width:600px;
+      height:600px;
+      display:grid;
+      grid-template-columns:repeat(10,1fr);
+      grid-template-rows:repeat(10,1fr);
+      border:6px solid #000;
+      position:relative;
+    }
+
+    .cell {
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:13px;
+      font-weight:bold;
+      border:1px solid #999;
+      position:relative;
+      flex-direction:column;
+    }
+
+    .cell:nth-child(odd) { background:#ffeaa7; }
+    .cell:nth-child(even) { background:#fab1a0; }
+
+    /* Player tokens */
+    .player1, .player2 {
+      width:20px;
+      height:20px;
+      border-radius:50%;
+      position:absolute;
+      top:2px;
+      left:2px;
+    }
+
+    .player1 { background:red; }
+    .player2 { background:blue; }
+
+    /* Snake icon */
+    .snake-icon {
+      font-size:20px;
+      margin-top:2px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="board" id="board">
+
+  <!-- Player tokens -->
+  <div class="player1"></div>
+  <div class="player2"></div>
+
+  <!-- Cells -->
+  <script>
+    const snakeCells = [90, 78, 35, 18, 12]; // cells with snakes
+    for(let i=100;i>=1;i--){
+      const hasSnake = snakeCells.includes(i);
+      document.write('<div class="cell">'+i + (hasSnake ? '<div class="snake-icon">🐍</div>' : '') +'</div>');
+    }
+  </script>
+</div>
+
+</body>
+</html>
